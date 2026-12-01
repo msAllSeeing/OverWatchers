@@ -1,0 +1,202 @@
+:root{
+  --bg:#040404;
+  --panel:#0d1111ee;
+  --panel-2:#101716ee;
+  --text:#eef5eb;
+  --green:#77ff00;
+  --green-soft:#39ff87;
+  --purple:#b100ff;
+  --gold:#b28f45;
+  --line:#48ff8f55;
+  --shadow:0 0 20px rgba(119,255,0,.25), 0 0 35px rgba(177,0,255,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:radial-gradient(circle at top, #11200f 0%, #040404 32%, #020202 100%);
+  color:var(--text);
+  font-family:'Cinzel', serif;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+button,input,textarea{font:inherit}
+.site-bg{
+  position:fixed; inset:0; pointer-events:none; z-index:-2;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(119,255,0,.08), transparent 24%),
+    radial-gradient(circle at 82% 35%, rgba(177,0,255,.08), transparent 20%),
+    linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.55));
+}
+.gate{
+  min-height:100vh; display:grid; place-items:center; position:relative; overflow:hidden;
+  background:#020202;
+}
+.gate-content{
+  position:relative; width:min(1200px,95vw); padding:1rem; display:grid; place-items:center;
+}
+.gate-art{
+  width:min(1200px,95vw); border-radius:20px; border:2px solid rgba(119,255,0,.35);
+  box-shadow:0 0 35px rgba(119,255,0,.2),0 0 60px rgba(177,0,255,.12);
+}
+.gate-overlay{position:absolute; inset:0; pointer-events:none}
+.fog{
+  background: radial-gradient(circle at 20% 55%, rgba(119,255,0,.18), transparent 18%),
+              radial-gradient(circle at 70% 25%, rgba(177,0,255,.1), transparent 16%),
+              radial-gradient(circle at 65% 82%, rgba(119,255,0,.15), transparent 20%);
+  mix-blend-mode:screen;
+  filter: blur(18px);
+  animation: drift 14s linear infinite alternate;
+}
+.fog-b{opacity:.75; animation-duration:18s; animation-direction:alternate-reverse}
+.flash{opacity:0; mix-blend-mode:screen}
+.flash-green{background:rgba(119,255,0,.15); animation: flashGreen 8s infinite}
+.flash-purple{background:rgba(177,0,255,.11); animation: flashPurple 11s infinite}
+.glow-eyes{position:absolute; inset:0}
+.eye{
+  position:absolute; width:24px; height:24px; border-radius:50%;
+  background:radial-gradient(circle, #d8ffbc 0 25%, #7dff00 26% 55%, transparent 56%);
+  filter: blur(1px) drop-shadow(0 0 10px #7dff00) drop-shadow(0 0 20px #b100ff);
+  animation: pulse 2.8s ease-in-out infinite;
+}
+.eye::after{content:""; position:absolute; inset:-8px; border-radius:50%; background:radial-gradient(circle, rgba(119,255,0,.3), transparent 65%);}
+.eye-1{top:61%; left:11%;}
+.eye-2{top:40%; left:24%;}
+.eye-3{top:40%; left:39%;}
+.eye-4{top:31%; left:52%;}
+.eye-5{top:35%; left:67%;}
+.eye-6{top:49%; left:81%;}
+.eye-7{top:44%; left:93%;}
+.eye-8{top:49%; left:5%; width:18px; height:18px}
+.gate-title-wrap{
+  position:absolute; top:6%; left:50%; transform:translateX(-50%); text-align:center;
+  width:min(90vw, 1000px); text-shadow:0 0 12px rgba(0,0,0,.8);
+}
+.kicker,.section-kicker{
+  letter-spacing:.22em; text-transform:uppercase; font-size:.82rem; color:#d8ffc3;
+}
+.flicker-title{
+  margin:.25rem 0; font-family:'Pirata One', cursive; font-size:clamp(2.4rem,7vw,5.7rem);
+  color:#eafff0;
+  text-shadow:0 0 6px var(--green), 0 0 18px var(--green), 0 0 26px var(--purple);
+  animation:flicker 2.3s infinite alternate;
+}
+.subtitle{max-width:800px; margin:0 auto; font-size:clamp(.95rem,2vw,1.15rem)}
+.enter-button,.action-btn,.nav-btn{
+  border:1px solid rgba(119,255,0,.45);
+  background:linear-gradient(180deg, rgba(6,10,8,.95), rgba(17,30,20,.9));
+  color:#f0fff0;
+  padding:.9rem 1.4rem; border-radius:999px; cursor:pointer; text-transform:uppercase;
+  letter-spacing:.08em; box-shadow:var(--shadow); transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.enter-button{
+  position:absolute; bottom:6.5%; left:50%; transform:translateX(-50%);
+  font-size:clamp(1rem,2vw,1.3rem); padding:1rem 1.6rem;
+}
+.enter-button:hover,.action-btn:hover,.nav-btn:hover{transform:translateY(-2px); box-shadow:0 0 24px rgba(119,255,0,.38),0 0 38px rgba(177,0,255,.3); border-color:rgba(177,0,255,.6)}
+.ghost-btn[aria-pressed="true"]{border-color:rgba(177,0,255,.6)}
+.topbar{
+  position:sticky; top:0; z-index:10; backdrop-filter:blur(12px);
+  display:flex; gap:1rem; justify-content:space-between; align-items:center; padding:1rem 1.2rem;
+  background:linear-gradient(180deg, rgba(0,0,0,.8), rgba(0,0,0,.35)); border-bottom:1px solid rgba(119,255,0,.2);
+}
+.brand{font-family:'Pirata One',cursive; font-size:1.6rem; color:#eafee6; display:flex; gap:.6rem; align-items:center}
+.nav{display:flex; flex-wrap:wrap; gap:.7rem; justify-content:flex-end}
+.nav-btn{animation: navFlash 3s infinite}
+.section{padding:5.2rem min(6vw,70px)}
+.hero{display:grid; grid-template-columns:1.05fr .95fr; gap:2rem; align-items:center; min-height:88vh}
+.hero-copy h2,.section-title{font-family:'Pirata One',cursive; font-size:clamp(2.2rem,5vw,4rem); margin:.4rem 0 1rem; line-height:1.02}
+.hero-copy h2 span{color:#deffd0; text-shadow:0 0 10px var(--green),0 0 18px var(--purple)}
+.hero-copy p,.section-copy{font-size:1.06rem; line-height:1.7; max-width:720px}
+.hero-actions{display:flex; flex-wrap:wrap; gap:1rem; margin-top:1.4rem}
+.action-btn.secondary{background:linear-gradient(180deg, rgba(16,11,20,.95), rgba(31,16,40,.88)); border-color:rgba(177,0,255,.55)}
+.hero-scene{
+  position:relative; min-height:540px; border-radius:26px;
+  border:1px solid rgba(119,255,0,.25);
+  background:
+    radial-gradient(circle at 50% 12%, rgba(119,255,0,.18), transparent 20%),
+    linear-gradient(180deg, rgba(9,14,17,.95) 0%, rgba(6,8,11,.95) 42%, rgba(2,8,10,.98) 100%);
+  box-shadow:inset 0 0 90px rgba(119,255,0,.12), inset 0 0 50px rgba(177,0,255,.06), var(--shadow);
+  overflow:hidden;
+}
+.hero-scene::before{
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(circle at 80% 30%, rgba(177,0,255,.12), transparent 18%),
+             radial-gradient(circle at 32% 18%, rgba(119,255,0,.18), transparent 22%);
+}
+.hero-flag{
+  position:absolute; top:2%; left:50%; transform:translateX(-50%) rotate(-2deg);
+  width:min(520px,92%); filter:drop-shadow(0 0 18px rgba(119,255,0,.25)); opacity:.95;
+  animation:flagWave 5s ease-in-out infinite;
+}
+.ghost-ship{position:absolute; left:50%; bottom:18%; transform:translateX(-50%); width:360px; height:270px; opacity:.95; animation:floatShip 6s ease-in-out infinite}
+.mast{position:absolute; left:50%; bottom:76px; width:6px; height:145px; background:#2e3e36; transform:translateX(-50%); box-shadow:0 0 14px rgba(119,255,0,.35)}
+.sail{position:absolute; background:linear-gradient(180deg, rgba(17,36,28,.95), rgba(8,15,11,.6)); border:1px solid rgba(119,255,0,.4); clip-path:polygon(0 0, 100% 20%, 92% 100%, 15% 85%); box-shadow:0 0 22px rgba(119,255,0,.18)}
+.sail-main{width:130px; height:132px; left:122px; bottom:112px}
+.sail-front{width:92px; height:104px; left:34px; bottom:103px; clip-path:polygon(100% 0, 0 30%, 12% 100%, 86% 88%)}
+.sail-back{width:86px; height:96px; left:244px; bottom:102px; clip-path:polygon(0 0, 100% 30%, 84% 100%, 16% 88%)}
+.ship-body{position:absolute; left:50%; bottom:28px; transform:translateX(-50%); width:310px; height:86px; background:linear-gradient(180deg, #141916, #050706); clip-path:polygon(3% 52%, 92% 54%, 100% 68%, 90% 90%, 18% 88%, 0 68%); border:1px solid rgba(119,255,0,.38); box-shadow:0 0 28px rgba(119,255,0,.24)}
+.green-lantern{position:absolute; width:12px; height:12px; border-radius:50%; background:#b9ff80; box-shadow:0 0 16px #7dff00,0 0 24px #7dff00}
+.lantern-1{left:136px; bottom:87px}
+.lantern-2{left:204px; bottom:92px}
+.waves{position:absolute; left:-10%; width:120%; border-radius:50%; border:2px solid rgba(119,255,0,.25); height:140px; animation:waveMove 7s linear infinite}
+.wave-1{bottom:7%; background:radial-gradient(circle at 50% 0%, rgba(177,0,255,.08), transparent 60%), linear-gradient(180deg, rgba(5,10,14,.1), rgba(4,12,18,.72))}
+.wave-2{bottom:-4%; height:160px; opacity:.85; animation-duration:9s}
+.hatchetman{position:absolute; font-size:2.5rem; opacity:.8; filter:drop-shadow(0 0 12px #7dff00); animation:hatchetFloat 6s ease-in-out infinite}
+.h1{left:8%; top:56%}.h2{right:12%; top:50%; animation-delay:1s}.h3{left:22%; top:72%; animation-delay:2s}.h4{right:28%; top:68%; animation-delay:.5s}
+.crew-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.1rem; margin-top:1.5rem}
+.crew-card,.panel{
+  background:linear-gradient(180deg, rgba(8,12,11,.92), rgba(15,21,19,.92));
+  border:1px solid rgba(119,255,0,.22); border-radius:22px; padding:1.2rem;
+  box-shadow:var(--shadow);
+}
+.crew-card{min-height:260px; position:relative; overflow:hidden}
+.crew-card::before{
+  content:""; position:absolute; inset:0; background:linear-gradient(145deg, rgba(119,255,0,.04), transparent 35%, rgba(177,0,255,.06)); pointer-events:none;
+}
+.crew-card.featured{border-color:rgba(177,0,255,.5); transform:translateY(-6px)}
+.crew-mark{font-size:2rem; margin-bottom:.5rem; filter:drop-shadow(0 0 10px rgba(119,255,0,.4))}
+.role{color:#d8ffc7; letter-spacing:.14em; text-transform:uppercase; font-size:.82rem}
+.crew-card h3{font-family:'Pirata One',cursive; font-size:2rem; margin:.25rem 0 .8rem}
+.members-section ul{margin:1rem 0 0 1.1rem; line-height:1.8}
+label{display:grid; gap:.45rem; margin-bottom:1rem; color:#effceb}
+input,textarea{
+  width:100%; border-radius:14px; border:1px solid rgba(119,255,0,.25); background:#09100dcc; color:var(--text);
+  padding:.9rem 1rem; outline:none;
+}
+input:focus,textarea:focus{border-color:rgba(177,0,255,.65); box-shadow:0 0 0 3px rgba(177,0,255,.15)}
+.status{min-height:1.2em; color:#d8ffc8}
+.fine-print{display:block; opacity:.85; margin-top:.8rem; line-height:1.5}
+.footer{padding:2rem 1rem 3rem; display:grid; gap:1rem; place-items:center; text-align:center; border-top:1px solid rgba(119,255,0,.2)}
+[hidden]{display:none !important}
+
+@keyframes drift{from{transform:translate(-2%, -1%) scale(1)}to{transform:translate(2%, 2%) scale(1.06)}}
+@keyframes pulse{0%,100%{transform:scale(1); opacity:.85}50%{transform:scale(1.18); opacity:1}}
+@keyframes flashGreen{0%,88%,100%{opacity:0}89%,92%{opacity:.7}93%{opacity:0}}
+@keyframes flashPurple{0%,93%,100%{opacity:0}94%,96%{opacity:.55}97%{opacity:0}}
+@keyframes flicker{0%,18%,20%,24%,55%,100%{opacity:1}19%,23%,54%{opacity:.82}56%{opacity:.95}58%{opacity:.78}60%{opacity:1}}
+@keyframes navFlash{0%,100%{box-shadow:0 0 14px rgba(119,255,0,.15)}50%{box-shadow:0 0 16px rgba(119,255,0,.38),0 0 24px rgba(177,0,255,.2)}}
+@keyframes floatShip{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-12px)}}
+@keyframes waveMove{from{transform:translateX(0)}to{transform:translateX(-4%)}}
+@keyframes hatchetFloat{0%,100%{transform:translateY(0) scale(1); opacity:.7}50%{transform:translateY(-10px) scale(1.08); opacity:1}}
+@keyframes flagWave{0%,100%{transform:translateX(-50%) rotate(-2deg)}50%{transform:translateX(-50%) rotate(1.5deg) translateY(6px)}}
+
+@media (max-width: 920px){
+  .hero{grid-template-columns:1fr; min-height:auto}
+  .hero-scene{min-height:460px}
+  .topbar{flex-direction:column; align-items:flex-start}
+  .nav{width:100%; justify-content:flex-start}
+}
+@media (max-width: 640px){
+  .section{padding:4rem 1rem}
+  .gate-title-wrap{top:3%}
+  .enter-button{bottom:4%; width:min(88vw,360px)}
+  .hero-flag{top:4%; width:94%}
+  .ghost-ship{width:290px; height:220px; bottom:22%}
+  .sail-main{width:110px; height:114px; left:100px; bottom:96px}
+  .sail-front{width:76px; height:90px; left:20px; bottom:92px}
+  .sail-back{width:72px; height:84px; left:206px; bottom:92px}
+  .ship-body{width:250px; height:74px}
+  .eye{width:16px;height:16px}
+}

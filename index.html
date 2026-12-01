@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <title>The Overwatchers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Pirata+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="site-bg"></div>
+
+  <section id="gate" class="gate active" aria-label="Entrance screen">
+    <div class="gate-overlay fog fog-a"></div>
+    <div class="gate-overlay fog fog-b"></div>
+    <div class="gate-overlay flash flash-green"></div>
+    <div class="gate-overlay flash flash-purple"></div>
+    <div class="gate-content">
+      <img class="gate-art" src="entrance.jpg" alt="The Overwatchers entrance artwork">
+      <div class="glow-eyes" aria-hidden="true">
+        <span class="eye eye-1"></span>
+        <span class="eye eye-2"></span>
+        <span class="eye eye-3"></span>
+        <span class="eye eye-4"></span>
+        <span class="eye eye-5"></span>
+        <span class="eye eye-6"></span>
+        <span class="eye eye-7"></span>
+        <span class="eye eye-8"></span>
+      </div>
+      <div class="gate-title-wrap">
+        <p class="kicker">THE CREW IS WATCHING</p>
+        <h1 class="flicker-title">THE OVERWATCHERS</h1>
+        <p class="subtitle">Enter the haunted flagship of Ms. All Seeing and the crew.</p>
+      </div>
+      <button id="enter" class="enter-button" aria-label="Enter web page">ENTER WEB PAGE</button>
+    </div>
+  </section>
+
+  <div id="site" hidden>
+    <header class="topbar">
+      <a class="brand" href="#home">☠ <span>The Overwatchers</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#home" class="nav-btn">Deck</a>
+        <a href="#crew" class="nav-btn">Crew</a>
+        <a href="#quarters" class="nav-btn">Quarters</a>
+        <a href="#recruitment" class="nav-btn">Recruitment</a>
+        <button id="musicToggle" class="nav-btn ghost-btn" type="button" aria-pressed="false">Music Off</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="hero section">
+        <div class="hero-copy">
+          <p class="section-kicker">UNDERGROUND PIRATE JUGGALO CREW</p>
+          <h2>Board the ghost ship of <span>Plantman</span>, <span>Ms. All Seeing</span>, and <span>The Overwatchers</span>.</h2>
+          <p>
+            A neon-haunted vessel sailing black waters beneath cursed carnival skies — where loyalty,
+            chaos, family, and vision steer the course.
+          </p>
+          <div class="hero-actions">
+            <a href="#crew" class="action-btn">Meet the Crew</a>
+            <a href="#recruitment" class="action-btn secondary">Join the Watch</a>
+          </div>
+        </div>
+
+        <div class="hero-scene" aria-hidden="true">
+          <img src="flag.png" alt="" class="hero-flag">
+          <div class="ghost-ship">
+            <div class="mast"></div>
+            <div class="sail sail-main"></div>
+            <div class="sail sail-front"></div>
+            <div class="sail sail-back"></div>
+            <div class="ship-body"></div>
+            <div class="green-lantern lantern-1"></div>
+            <div class="green-lantern lantern-2"></div>
+          </div>
+          <div class="waves wave-1"></div>
+          <div class="waves wave-2"></div>
+          <div class="hatchetmen">
+            <span class="hatchetman h1">🪓</span>
+            <span class="hatchetman h2">🪓</span>
+            <span class="hatchetman h3">🪓</span>
+            <span class="hatchetman h4">🪓</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="crew" class="section">
+        <p class="section-kicker">THE HIERARCHY</p>
+        <h2 class="section-title">Crew Member Cards</h2>
+        <div class="crew-grid">
+          <article class="crew-card captain">
+            <div class="crew-mark">☠</div>
+            <p class="role">Captain</p>
+            <h3>Plantman</h3>
+            <p>Commander of the voyage. Calls the tides, keeps the ship feared and respected, and watches over the whole crew.</p>
+          </article>
+          <article class="crew-card featured">
+            <div class="crew-mark">👁</div>
+            <p class="role">Quartermaster</p>
+            <h3>Ms. All Seeing</h3>
+            <p>The all-seeing strategist. Oversees logistics, tech, coordination, and the unseen currents moving through the crew.</p>
+          </article>
+          <article class="crew-card">
+            <div class="crew-mark">🌿</div>
+            <p class="role">Bringer of Weed</p>
+            <h3>Cricket</h3>
+            <p>Keeps the calm flowing, the smoke rising, and the deck peaceful when the sea gets wild.</p>
+          </article>
+          <article class="crew-card">
+            <div class="crew-mark">🐉</div>
+            <p class="role">Cook</p>
+            <h3>Lotus Dragon</h3>
+            <p>Feeds the ship and fuels the crew. A fire-handed galley master with style, heat, and flavor.</p>
+          </article>
+          <article class="crew-card">
+            <div class="crew-mark">🎯</div>
+            <p class="role">Sniper</p>
+            <h3>Funnel Cake</h3>
+            <p>Silent aim, carnival precision. Keeps enemies at a distance and trouble in the crosshairs.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="quarters" class="section members-section">
+        <p class="section-kicker">MEMBERS' QUARTERS</p>
+        <h2 class="section-title">Password-Protected Members Area</h2>
+        <p class="section-copy">This is a front-end members gate for crew-only content, updates, and inside lore.</p>
+
+        <form id="memberLogin" class="panel login-panel">
+          <label>
+            Crew Password
+            <input id="memberPassword" type="password" placeholder="Enter ship password" required>
+          </label>
+          <button type="submit" class="action-btn">Unlock Quarters</button>
+          <p id="loginStatus" class="status" aria-live="polite"></p>
+        </form>
+
+        <div id="membersArea" class="panel members-panel" hidden>
+          <h3>Welcome to the Private Deck</h3>
+          <p>Private updates, secret announcements, hidden links, and crew-only space can live here.</p>
+          <ul>
+            <li>Captain’s internal bulletins</li>
+            <li>Upcoming drops and events</li>
+            <li>Private crew communications</li>
+            <li>Secret lore and hidden pages later</li>
+          </ul>
+          <button id="lockArea" class="action-btn secondary" type="button">Lock Area</button>
+        </div>
+        <small class="fine-print">Starter password: <strong>Overwatchers2026</strong>. This is a basic client-side gate, not full secure authentication.</small>
+      </section>
+
+      <section id="recruitment" class="section">
+        <p class="section-kicker">RECRUITMENT</p>
+        <h2 class="section-title">Join The Watch</h2>
+        <p class="section-copy">Enter your email to receive crew newsletters, updates, and recruitment contact.</p>
+        <form id="newsletterForm" class="panel recruit-panel">
+          <label>
+            Name or Alias
+            <input type="text" id="signupName" name="signupName" placeholder="How the crew should know you" required>
+          </label>
+          <label>
+            Email Address
+            <input type="email" id="signupEmail" name="signupEmail" placeholder="you@example.com" required>
+          </label>
+          <label>
+            Why do you want to join?
+            <textarea id="signupReason" name="signupReason" rows="5" placeholder="Tell the crew what you bring to the ship..."></textarea>
+          </label>
+          <button type="submit" class="action-btn">Send Recruitment Application</button>
+          <p id="signupStatus" class="status" aria-live="polite"></p>
+          <small class="fine-print">This starter site collects the info locally and prepares it for future newsletter integration. It does not send to a real mailing service yet.</small>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>☠ THE OVERWATCHERS • BLACK TIDES • NEON WATCH</p>
+      <button id="backToGate" class="nav-btn" type="button">Return to Entrance</button>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
