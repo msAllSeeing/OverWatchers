@@ -1,0 +1,3 @@
+THE OVERWATCHERS
+Open index.html after extracting all files. To publish on GitHub Pages, create a public repository, upload all files at its root, and enable Pages from the main branch root in Settings.
+Demo members password: Overwatchers2026. Change it in script.js. This gate is NOT secure; anyone can inspect the source. Never store confidential material in it. Recruitment generates a local copyable application; no submissions are sent. Music is an original ambient loop; visitors turn it on using the Music button. Crew cards use symbolic icons until individual artwork is provided. The pirate code is sample text.
